@@ -41,83 +41,100 @@ A full-stack pizza ordering application that allows users to browse pizzas, buil
                            |
                            v
                         MongoDB
-
-
+```
 
 The application follows a service-based backend architecture where each service is responsible for a specific business function.
 
-🛠️ Tech Stack
-Frontend
-React
-Vite
-React Router
-JavaScript
-CSS
-Backend
-Node.js
-Express.js
-REST APIs
-Mongoose
-Database
-MongoDB
-Architecture
-API Gateway
-Service-based backend
-HTTP Proxy Middleware
-📦 Backend Services
-Pizza Service
+## 🛠️ Tech Stack
 
+### Frontend
+- React
+- Vite
+- React Router
+- JavaScript
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- REST APIs
+- Mongoose
+
+### Database
+- MongoDB
+
+### Architecture
+- API Gateway
+- Service-based backend
+- HTTP Proxy Middleware
+
+## 📦 Backend Services
+
+### Pizza Service
 Handles pizza-related data and APIs.
 
+```text
 /api/pizzas
-Ingredient Service
+```
 
+### Ingredient Service
 Provides ingredients and their prices for building custom pizzas.
 
+```text
 /api/ingredients
-Cart Service
+```
 
+### Cart Service
 Manages the user's shopping cart and persists cart data in MongoDB.
 
+```text
 /api/cart
+```
 
 Supports:
+- Add item
+- Update quantity
+- Remove item
+- Clear cart
+- Retrieve cart
 
-Add item
-Update quantity
-Remove item
-Clear cart
-Retrieve cart
-Order Service
-
+### Order Service
 Handles order creation and order management.
 
+```text
 /api/orders
+```
 
 Supports:
-
-Create order
-Get all orders
-Get order by ID
-Update order status
+- Create order
+- Get all orders
+- Get order by ID
+- Update order status
 
 Order statuses:
 
+```text
 PLACED
 CONFIRMED
 PREPARING
 OUT_FOR_DELIVERY
 DELIVERED
 CANCELLED
-API Gateway
+```
 
+### API Gateway
 The API Gateway provides a single entry point for the frontend and routes requests to the appropriate backend service.
 
+```text
 /api/pizzas       → Pizza Service
 /api/ingredients  → Ingredient Service
 /api/cart         → Cart Service
 /api/orders       → Order Service
-🛒 Application Flow
+```
+
+## 🛒 Application Flow
+
+```text
 Browse Pizzas
       ↓
 Select Pizza
@@ -135,55 +152,90 @@ Place Order
 Order Service
       ↓
 MongoDB
-🗄️ Data Persistence
+```
+
+## 🗄️ Data Persistence
 
 MongoDB is used to persist:
 
-Cart data
-Order data
-Pizza data
-Ingredient data
+- Cart data
+- Order data
+- Pizza data
+- Ingredient data
 
 The Order Service calculates the final order amount on the backend using:
 
+```text
 price × quantity
+```
 
 This ensures that the final order total is calculated by the backend.
 
-🚀 Running Locally
-Prerequisites
-Node.js
-npm
-MongoDB
-Start Pizza Service
+## 🚀 Running Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB
+
+### Start Pizza Service
+
+```bash
 cd backend/pizza-service
 npm install
 npm run dev
-Start Ingredient Service
+```
+
+### Start Ingredient Service
+
+```bash
 cd backend/ingredient-service
 npm install
 npm run dev
-Start Cart Service
+```
+
+### Start Cart Service
+
+```bash
 cd backend/cart-service
 npm install
 npm run dev
-Start Order Service
+```
+
+### Start Order Service
+
+```bash
 cd backend/order-service
 npm install
 npm run dev
-Start API Gateway
+```
+
+### Start API Gateway
+
+```bash
 cd backend/api-gateway
 npm install
 npm run dev
-Start Frontend
+```
+
+### Start Frontend
+
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
 Open the application:
 
+```text
 http://localhost:5173
-📁 Project Structure
+```
+
+## 📁 Project Structure
+
+```text
 pizzeria/
 │
 ├── frontend/
@@ -202,24 +254,22 @@ pizzeria/
     ├── cart-service/
     ├── order-service/
     └── api-gateway/
-🔮 
+```
 
+## 🔮 Future Enhancements
 
-Future Enhancements
-User authentication
-Online payment integration
-Order tracking
-Admin dashboard
-Inventory management
-Docker deployment
-Redis caching
-Cloud deployment
-Email/SMS notifications
-👨‍💻 Author
+- User authentication
+- Online payment integration
+- Order tracking
+- Admin dashboard
+- Inventory management
+- Docker deployment
+- Redis caching
+- Cloud deployment
+- Email/SMS notifications
 
-Prasad Bantupalli
+## 👨‍💻 Author
+
+**Prasad Bantupalli**
 
 Full-Stack Development Project
-
-
-
